@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* brand: --color-ink is a FIXED near-black, used for text/marks drawn on
+     top of bright accent fills — it never flips with theme. The page
+     canvas itself is --color-bg, which does flip. */
+  --color-ink: #0a0a0f;
+  --color-bg: #0a0a0f;
+  --color-surface: #101018;
+  --color-surface-2: #16161f;
+  --color-surface-3: #1e1e29;
+  --color-line: rgba(245, 244, 240, 0.09);
+  --color-paper: #f5f4f0;
+  --color-muted: #8b899a;
+  --color-grid: rgba(245, 244, 240, 0.05);
+
+  --color-overlay-3: rgba(245, 244, 240, 0.03);
+  --color-overlay-5: rgba(245, 244, 240, 0.05);
+  --color-overlay-10: rgba(245, 244, 240, 0.1);
+  --color-overlay-20: rgba(245, 244, 240, 0.2);
+
+  /* fill-only accents (buttons, filled chips) — same value in both themes */
+  --color-lime: #d4ff3f;
+  --color-lime-dim: #a6c930;
+  --color-violet: #7c5cff;
+  --color-violet-dim: #5c3fd9;
+  /* line/text/marker use of lime — needs a darker step to stay legible on a light surface */
+  --color-lime-ink: #d4ff3f;
+
+  /* data / categorical (validated: see dataviz palette check) */
+  --color-data-blue: #3987e5;
+  --color-data-orange: #d95926;
+  --color-data-aqua: #199e70;
+  --color-data-red: #e66767;
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f0eb;
+  --color-surface-3: #e6e4dc;
+  --color-line: rgba(11, 11, 15, 0.1);
+  --color-paper: #0c0c0d;
+  --color-muted: #63616c;
+  --color-grid: rgba(11, 11, 15, 0.05);
+
+  --color-overlay-3: rgba(11, 11, 15, 0.03);
+  --color-overlay-5: rgba(11, 11, 15, 0.05);
+  --color-overlay-10: rgba(11, 11, 15, 0.1);
+  --color-overlay-20: rgba(11, 11, 15, 0.2);
+
+  --color-lime-ink: #5c7a00;
+
+  --color-data-blue: #2a78d6;
+  --color-data-orange: #eb6834;
+  --color-data-aqua: #1baf7a;
+  --color-data-red: #e34948;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-paper) 30%, var(--color-lime-ink) 65%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 8px;
+}
